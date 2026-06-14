@@ -1,36 +1,76 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 6th Avenue Hair & Beauty Website
 
-## Getting Started
+A modern salon website and booking system built for 6th Avenue Hair & Beauty, a hair and beauty salon in Ulverston, Cumbria.
 
-First, run the development server:
+The goal of this project was to create something more useful than a simple brochure website. The site gives customers a clean way to browse services, view recent work, check reviews, contact the salon, and request an appointment online. The owner also has a private admin area to manage booking requests.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Live Features
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Modern responsive salon website
+- Homepage with featured services, reviews and selected gallery images
+- Full gallery page for hair, nails, brows, lashes and aesthetics work
+- Services page
+- Reviews page
+- Contact page with Google Map
+- Online booking request form
+- Custom date selector
+- Time slot selection
+- Booked time slots are blocked automatically
+- Booking data stored in Supabase
+- Email notification sent to the owner when a booking is submitted
+- Admin login
+- Admin dashboard for viewing booking requests
+- Booking status updates:
+  - New
+  - Confirmed
+  - Completed
+  - Cancelled
+- Cancelled/completed bookings free the slot again
+- Mobile-friendly layout
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Tech Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Next.js
+- TypeScript
+- Tailwind CSS
+- Supabase
+- Resend
+- Vercel
 
-## Learn More
+## Pages
 
-To learn more about Next.js, take a look at the following resources:
+### Public Pages
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `/`
+- `/services`
+- `/gallery`
+- `/reviews`
+- `/booking`
+- `/contact`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Admin Pages
 
-## Deploy on Vercel
+- `/admin/login`
+- `/admin/bookings`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Booking Flow
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Customer chooses a service.
+2. Customer selects an available date.
+3. Customer chooses an available time slot.
+4. Booking request is saved in Supabase.
+5. The owner receives an email notification.
+6. The request appears in the admin dashboard.
+7. The owner can mark the booking as confirmed, completed or cancelled.
+
+## Environment Variables
+
+Create a `.env.local` file locally with:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+SUPABASE_SERVICE_ROLE_KEY=
+OWNER_EMAIL=
+RESEND_API_KEY=
+ADMIN_PASSWORD=
